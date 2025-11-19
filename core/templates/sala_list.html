@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Salas de estudio</h1>
+
+<p>
+    <a class="btn" href="{% url 'crear_reserva' %}">Crear nueva reserva</a>
+    |
+    <a class="btn" href="{% url 'historial_reservas' %}">Ver historial</a>
+</p>
+
+<table>
+    <tr>
+        <th>Nombre</th>
+        <th>Capacidad</th>
+        <th>Estado</th>
+        <th>Detalle</th>
+    </tr>
+    {% for sala in salas %}
+    <tr>
+        <td>{{ sala.nombre }}</td>
+        <td>{{ sala.capacidad_maxima }}</td>
+        <td>{{ sala.disponibilidad_texto }}</td>
+        <td><a href="{% url 'sala_detail' sala.pk %}">Ver</a></td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No hay salas registradas.</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Historial de reservas</h1>
+
+<table>
+    <tr>
+        <th>Sala</th>
+        <th>Responsable</th>
+        <th>RUT</th>
+        <th>Personas</th>
+        <th>Inicio</th>
+        <th>Término</th>
+    </tr>
+
+    {% for r in reservas %}
+    <tr>
+        <td>{{ r.sala.nombre }}</td>
+        <td>{{ r.nombre_responsable }}</td>
+        <td>{{ r.rut_responsable }}</td>
+        <td>{{ r.n_personas }}</td>
+        <td>{{ r.fecha_inicio }}</td>
+        <td>{{ r.fecha_termino }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6">No hay reservas registradas.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p><a href="{% url 'sala_list' %}">Volver</a></p>
+{% endblock %}

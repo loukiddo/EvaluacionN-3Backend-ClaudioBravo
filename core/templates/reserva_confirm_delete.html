@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Eliminar reserva</h1>
+
+<p>¿Estás seguro de que deseas eliminar esta reserva?</p>
+
+<ul>
+    <li>Sala: {{ reserva.sala.nombre }}</li>
+    <li>Responsable: {{ reserva.nombre_responsable }}</li>
+    <li>RUT: {{ reserva.rut_responsable }}</li>
+    <li>Personas: {{ reserva.n_personas }}</li>
+    <li>Inicio: {{ reserva.fecha_inicio }}</li>
+    <li>Término: {{ reserva.fecha_termino }}</li>
+</ul>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Sí, eliminar</button>
+    <a href="{% url 'sala_list' %}">Cancelar</a>
+</form>
+{% endblock %}

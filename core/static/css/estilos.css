@@ -1,0 +1,89 @@
+/* Paleta de colores inspirada en bibliotecas:
+   Verde suave, tonos madera, grises limpios.
+*/
+:root {
+    --color-principal: #2e5530;
+    --color-secundario: #4a7c59;
+    --color-fondo: #f2efe9;
+    --color-blanco: #ffffff;
+    --color-gris: #e0ded9;
+    --color-texto: #333333;
+}
+
+body {
+    background: var(--color-fondo);
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    color: var(--color-texto);
+}
+
+header {
+    background: var(--color-principal);
+    padding: 15px;
+    color: var(--color-blanco);
+    text-align: center;
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 30px auto;
+    background: var(--color-blanco);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.10);
+}
+
+h1, h2, h3 {
+    color: var(--color-principal);
+    font-weight: normal;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: var(--color-blanco);
+}
+
+table th {
+    background: var(--color-secundario);
+    color: var(--color-blanco);
+    padding: 10px;
+}
+
+table td {
+    padding: 10px;
+    border-bottom: 1px solid var(--color-gris);
+}
+
+a {
+    color: var(--color-secundario);
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+button, .btn {
+    background: var(--color-secundario);
+    border: none;
+    padding: 10px 15px;
+    color: var(--color-blanco);
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover, .btn:hover {
+    background: var(--color-principal);
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--color-gris);
+    border-radius: 5px;
+    margin-bottom: 8px;
+    background: #fafafa;
+}

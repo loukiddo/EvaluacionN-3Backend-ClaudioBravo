@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ sala.nombre }}</h1>
+
+<p><strong>Capacidad máxima:</strong> {{ sala.capacidad_maxima }}</p>
+<p><strong>Estado:</strong> {{ sala.disponibilidad_texto }}</p>
+
+<hr>
+
+{% if sala.reserva_activa %}
+<h2>Reserva activa</h2>
+
+<p><strong>Responsable:</strong> {{ sala.reserva_activa.nombre_responsable }}</p>
+<p><strong>RUT:</strong> {{ sala.reserva_activa.rut_responsable }}</p>
+<p><strong>Cantidad de personas:</strong> {{ sala.reserva_activa.n_personas }}</p>
+<p><strong>Inicio:</strong> {{ sala.reserva_activa.fecha_inicio }}</p>
+<p><strong>Término:</strong> {{ sala.reserva_activa.fecha_termino }}</p>
+
+<p>
+    <a class="btn" href="{% url 'editar_reserva' sala.reserva_activa.pk %}">
+        Editar reserva
+    </a>
+
+    <a class="btn" href="{% url 'eliminar_reserva' sala.reserva_activa.pk %}">
+        Eliminar reserva
+    </a>
+</p>
+
+{% else %}
+<p>No hay reservas activas para esta sala.</p>
+{% endif %}
+
+<hr>
+
+<p><a href="{% url 'sala_list' %}">Volver</a></p>
+{% endblock %}
